@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050816;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.15), transparent 20%),
+                radial-gradient(circle at 80% 30%, rgba(255, 0, 255, 0.12), transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(0, 255, 100, 0.12), transparent 20%);
+            z-index: -1;
+            animation: bgmove 12s infinite alternate;
+        }
+
+        @keyframes bgmove {
+            from {
+                transform: translateY(0px);
+            }
+
+            to {
+                transform: translateY(-50px);
+            }
+        }
+
+        section {
+            padding: 90px 10%;
+        }
+
+        /* Navbar */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #00f5ff;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        nav ul li a:hover {
+            color: #00f5ff;
+        }
+
+        /* Hero */
+
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00f5ff, #7d5fff);
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: glow 4s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #00f5ff;
+            }
+
+            to {
+                text-shadow: 0 0 35px #ff00cc;
+            }
+        }
+
+        .hero h3 {
+            margin-top: 15px;
+            font-size: 1.5rem;
+            color: #d9d9d9;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            line-height: 1.8;
+            color: #cfcfcf;
+            max-width: 850px;
+        }
+
+        .btns {
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(90deg, #00f5ff, #7d5fff);
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .secondary-btn {
+            border: 2px solid #00f5ff;
+            color: #00f5ff;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Section Title */
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: #00f5ff;
+        }
+
+        /* About */
+
+        .about-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            line-height: 2;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Skills */
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.5s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            color: #7d5fff;
+        }
+
+        /* Education */
+
+        .education {
+            display: grid;
+            gap: 25px;
+        }
+
+        .edu-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #00f5ff;
+        }
+
+        .edu-card h3 {
+            color: #00f5ff;
+            margin-bottom: 10px;
+        }
+
+        /* Projects */
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.5s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(125, 95, 255, 0.5);
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-content h3 {
+            color: #00f5ff;
+            margin-bottom: 15px;
+        }
+
+        .project-content p {
+            line-height: 1.8;
+            color: #d4d4d4;
+        }
+
+        .project-btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #00f5ff, #7d5fff);
+            color: white;
+            transition: 0.4s;
+        }
+
+        .project-btn:hover {
+            transform: scale(1.05);
+        }
+
+
+        /* CERTIFICATIONS */
+
+        .certification-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.5s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+        }
+
+        .cert-card h3 {
+            color: #00f5ff;
+            margin-bottom: 15px;
+        }
+
+        .cert-card p {
+            line-height: 1.8;
+            color: #d5d5d5;
+        }
+
+        .cert-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #00f5ff, #7d5fff);
+            color: white;
+            transition: 0.4s;
+        }
+
+        .cert-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Contact */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .socials {
+            margin-top: 30px;
+        }
+
+        .socials a {
+            margin: 0 15px;
+            color: white;
+            font-size: 2rem;
+            transition: 0.4s;
+        }
+
+        .socials a:hover {
+            color: #00f5ff;
+            transform: scale(1.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero h3 {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+        <h2>MY PORTFOLIO</h2>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#internship">Internship</a></li>
+            <li><a href="#certifications">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+
+    <header>
+
+        <div class="hero" data-aos="zoom-in">
+
+            <h1>KOMMAWAR GAYATHRI</h1>
+
+            <h3>
+                Software Developer | Python Full Stack | AI Enthusiast
+            </h3>
+
+            <p>
+                Passionate Computer Science Engineering student with hands-on experience in Python,
+                Flask, REST APIs, SQL, React JS, and AI-based applications.
+                Dedicated to building modern web solutions and solving real-world problems through technology.
+            </p>
+
+            <div class="btns">
+
+                <a href="https://www.linkedin.com/in/gayathri-kommawar/" target="_blank" class="btn primary-btn">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/Gayathri-kommawar" target="_blank" class="btn primary-btn">
+                    GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="section-title" data-aos="fade-up">About Me</h2>
+
+        <div class="about-box" data-aos="fade-up">
+
+            I am an enthusiastic and self-motivated Computer Science Engineering student
+            with strong knowledge in Python Full Stack Development, Frontend Engineering,
+            REST APIs, SQL and AI-integrated applications.
+
+            I enjoy building responsive and scalable web applications,
+            solving logical problems, and learning modern technologies.
+            My goal is to become a professional Software Engineer and contribute
+            to innovative real-world projects.
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+
+        <div class="skills">
+
+            <div class="skill-card" data-aos="flip-left">
+                <h3>Programming Languages</h3>
+                <p>Python, Java, C, SQL</p>
+            </div>
+
+            <div class="skill-card" data-aos="flip-left">
+                <h3>Frontend</h3>
+                <p>HTML, CSS, JavaScript, React JS</p>
+            </div>
+
+            <div class="skill-card" data-aos="flip-left">
+                <h3>Backend</h3>
+                <p>Flask, REST APIs, MySQL</p>
+            </div>
+
+            <div class="skill-card" data-aos="flip-left">
+                <h3>Cloud & Tools</h3>
+                <p>AWS Cloud, Git, GitHub, Linux, VS Code</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <h2 class="section-title" data-aos="fade-up">Education</h2>
+
+        <div class="education">
+
+            <div class="edu-card" data-aos="fade-right">
+                <h3>B.Tech - Computer Science Engineering</h3>
+                <p>Aurora's Technological and Research Institute</p>
+                <p>Jawaharlal Nehru Technological University Hyderabad (JNTUH)</p>
+                <p>2022 - 2026</p>
+                <p><strong>CGPA:</strong> 8.0</p>
+            </div>
+
+            <div class="edu-card" data-aos="fade-left">
+                <h3>Intermediate Education</h3>
+                <p>ARS Junior College</p>
+                <p>Telangana State Board of Intermediate Education (TSBIE)</p>
+                <p>2020 - 2022</p>
+                <p><strong>Percentage:</strong> 96.2%</p>
+            </div>
+
+            <div class="edu-card" data-aos="fade-right">
+                <h3>Secondary School Certificate (SSC)</h3>
+                <p>Sun Shine English Medium High School</p>
+                <p>Board of Secondary Education, Telangana</p>
+                <p>2020</p>
+                <p><strong>Percentage:</strong> 97%</p>
+            </div>
+
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="section-title" data-aos="fade-up">Projects</h2>
+
+        <div class="projects">
+
+            <!-- Project 1 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>Accident Detection & Notification System</h3>
+
+                    <p>
+                        Developed an AI-powered IoT accident detection system using AWS cloud services.
+                        The system captures sensor data and sends real-time emergency notifications using REST APIs,
+                        AWS Lambda, EC2, and MySQL database integration.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/Accident-detection-and-notification-systen-using-aws"
+                        target="_blank" class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 2 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>Job Finder Web Application</h3>
+
+                    <p>
+                        Built a full-stack job portal application with search,
+                        job listings, authentication, and application tracking features
+                        using React JS, Flask, REST APIs, and MySQL.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/job-finder.git" target="_blank" class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 3 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>AI Image Generator</h3>
+
+                    <p>
+                        Created an AI-based image generation application capable of generating
+                        unique digital images using artificial intelligence concepts and modern frontend technologies.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/AI-image-generator.git" target="_blank"
+                        class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 4 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>Currency Converter</h3>
+
+                    <p>
+                        Developed a responsive currency conversion application that converts
+                        multiple international currencies using real-time calculations and user-friendly UI design.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/currency-converter.git" target="_blank"
+                        class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 5 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>Lucky 7 Game</h3>
+
+                    <p>
+                        Designed an interactive Lucky 7 gaming application using JavaScript logic,
+                        dynamic UI updates, and engaging animations for a fun gaming experience.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/lucky-7-game.git" target="_blank" class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 6 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>Recipe Finder Dashboard</h3>
+
+                    <p>
+                        Built a modern recipe search dashboard allowing users to explore recipes,
+                        search ingredients, and view recipe details with responsive design features.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/Recipe-Finder-Dashboard.git" target="_blank"
+                        class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 7 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>ToDo List Manager</h3>
+
+                    <p>
+                        Created a task management application with features for adding,
+                        deleting, and managing daily tasks efficiently using modern frontend development concepts.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/todo-list-manager.git" target="_blank"
+                        class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Project 8 -->
+
+            <div class="project-card" data-aos="zoom-in">
+
+                <div class="project-content">
+
+                    <h3>D-Mart Website Clone</h3>
+
+                    <p>
+                        Developed a responsive e-commerce website clone inspired by D-Mart,
+                        featuring attractive UI design, navigation systems, and product display layouts.
+                    </p>
+
+                    <a href="https://github.com/Gayathri-kommawar/dmart-website.git" target="_blank"
+                        class="project-btn">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    
+
+    <!-- INTERNSHIP -->
+
+    <section id="internship">
+
+        <h2 class="section-title" data-aos="fade-up">
+            Internship
+        </h2>
+
+        <div class="certification-container">
+
+            <div class="cert-card" data-aos="fade-right">
+
+                <h3>Frontend Developer Internship</h3>
+
+                <p>
+                    Successfully completed Frontend Developer Internship
+                    with hands-on experience in responsive web development,
+                    UI design, HTML, CSS, JavaScript, and modern web technologies.
+                </p>
+
+                <a href="https://www.linkedin.com/feed/update/urn:li:activity:7464362143295967232/" target="_blank"
+                    class="cert-btn">
+
+                    View Certificate
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section id="certifications">
+
+        <h2 class="section-title" data-aos="fade-up">
+            Certifications
+        </h2>
+
+        <div class="certification-container">
+
+            <!-- TCS -->
+
+            <div class="cert-card" data-aos="zoom-in">
+
+                <h3>TCS iON Career Edge – Young Professional</h3>
+
+                <p>
+                    Completed professional career readiness program covering
+                    communication skills, interview preparation,
+                    workplace ethics, and business fundamentals.
+                </p>
+
+                <a href="https://www.linkedin.com/in/gayathri-kommawar/recent-activity/all/" target="_blank"
+                    class="cert-btn">
+
+                    View Certificate
+
+                </a>
+
+            </div>
+
+            <!-- GitHub Workshop -->
+
+            <div class="cert-card" data-aos="zoom-in">
+
+                <h3>GitHub Workshop Certificate</h3>
+
+                <p>
+                    Successfully completed GitHub workshop focused on
+                    Git version control, repositories, collaboration,
+                    and open-source development workflow.
+                </p>
+
+                <a href="https://www.linkedin.com/in/gayathri-kommawar/recent-activity/all/" target="_blank"
+                    class="cert-btn">
+
+                    View Certificate
+
+                </a>
+
+            </div>
+
+            <!-- FreeCodeCamp -->
+
+            <div class="cert-card" data-aos="zoom-in">
+
+                <h3>Responsive Web Design – freeCodeCamp</h3>
+
+                <p>
+                    Certified in Responsive Web Design covering
+                    HTML, CSS, Flexbox, CSS Grid,
+                    responsive layouts, and modern UI development.
+                </p>
+
+                <a href="https://www.linkedin.com/posts/gayathri-kommawar_certified-in-responsive-web-design-from-freecodecamp-activity-7339657585727328257-RdkE/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAElbcm0B3KaNCK1ZAvxdpBFxuLgKdDLEkVA"
+                    target="_blank" class="cert-btn">
+
+                    View Certificate
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact">
+
+        <h2 class="section-title" data-aos="fade-up">Contact Me</h2>
+
+        <p><i class="fa-solid fa-envelope"></i> gayathrikommwar@gmail.com</p>
+
+        <p><i class="fa-solid fa-phone"></i> +91 9390801332</p>
+
+        <p><i class="fa-solid fa-location-dot"></i> Hyderabad, Telangana</p>
+
+        <div class="socials">
+
+            <a href="https://www.linkedin.com/in/gayathri-kommawar/" target="_blank">
+                <i class="fab fa-linkedin"></i>
+            </a>
+
+            <a href="https://github.com/Gayathri-kommawar" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2025 Gayathri Kommawar | Professional AI Animated Portfolio
+
+    </footer>
+
+    <!-- AOS Animation -->
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+
+        AOS.init({
+            duration: 1200,
+            once: false
+        });
+
+    </script>
+
+</body>
+
+</html>
